@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Базові стилі для всієї сторінки */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        /* Стилі контейнера (картки) калькулятора */
+        .calculator-card {
+            background-color: #ffffff;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .calculator-card h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 24px;
+            font-size: 24px;
+            color: #1a1a1a;
+        }
+
+        /* Групи полів вводу */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #555;
+        }
+
+        .input-group input[type="number"] {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input[type="number"]:focus {
+            border-color: #4a90e2;
+        }
+
+        /* Блок вибору операції */
+        .operations {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            margin-top: 20px;
+        }
+
+        /* Ховаємо стандартні круглі радіокнопки */
+        .operations input[type="radio"] {
+            display: none;
+        }
+
+        /* Стилізуємо label як кнопку для вибору операції */
+        .operations label {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50px;
+            height: 50px;
+            background-color: #f0f4f8;
+            border-radius: 12px;
+            font-size: 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #555;
+        }
+
+        /* Ефект при наведенні миші на операцію */
+        .operations label:hover {
+            background-color: #e1e8f0;
+        }
+
+        /* Стиль активної (обраної) операції */
+        .operations input[type="radio"]:checked + label {
+            background-color: #4a90e2;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.4);
+        }
+
+        /* Кнопка відправки форми */
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #357abd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-card">
+        <h2>Калькулятор</h2>
+        <form action="calculator.php" method="get">
+            
+            <div class="input-group">
+                <label for="num1">Перше число</label>
+                <input type="number" id="num1" name="number1" value="0" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="num2">Друге число</label>
+                <input type="number" id="num2" name="number2" value="0" required>
+            </div>
+
+            <div class="operations">
+                <input type="radio" id="op-plus" name="operation" value="plus" checked>
+                <label for="op-plus">+</label>
+                
+                <input type="radio" id="op-minus" name="operation" value="minus">
+                <label for="op-minus">-</label>
+                
+                <input type="radio" id="op-multiply" name="operation" value="multiply">
+                <label for="op-multiply">×</label>
+                
+                <input type="radio" id="op-divide" name="operation" value="divide">
+                <label for="op-divide">÷</label>
+            </div>
+
+            <button type="submit" class="submit-btn">Обчислити</button>
+            
+        </form>
+    </div>
+
+</body>
+</html>
